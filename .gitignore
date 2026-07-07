@@ -1,0 +1,22 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.so
+.Python
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+.claude/
+.idea/
+.vscode/
+
+# Local reruns and scratch outputs
+tmp/
+scratch/
+*.tmp
+
+# Keep published experiment logs, but ignore new ad-hoc logs by default.
+*.local.log

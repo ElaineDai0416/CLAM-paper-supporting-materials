@@ -1,0 +1,632 @@
+{
+  "_meta": {
+    "design": "Full factorial: 2 (cognitive_style) × 3 (reading_motivation) × 3 (k_reader) = 18 profiles",
+    "k_reader_levels": {
+      "novice": 0.2,
+      "mid": 0.5,
+      "expert": 0.8
+    },
+    "naming_convention": "{motivation_initial}-{style_initial}-{knowledge_initial}  e.g. P-L-E = Play/Entertainment + Logical + Entry/novice",
+    "confound_risk_levels": {
+      "low": "SCR improvement expected to be clearly detectable",
+      "medium": "Floor or ceiling effects possible; report baseline SCR separately",
+      "high": "Domain mismatch or saturation — must control in regression"
+    },
+    "domain_mismatch_profiles": ["P-L-X", "L-E-X", "U-E-X"],
+    "total_profiles": 18
+  },
+
+  "profiles": [
+
+    {
+      "id": "P-L-E",
+      "label": "Logical × Entertainment × Novice",
+      "schema": {
+        "k_reader": 0.2,
+        "cognitive_style": "logical",
+        "reading_motivation": "entertainment"
+      },
+      "persona": {
+        "name": "Zoe Hartley",
+        "age": 19,
+        "education": "High school graduate, first year undergraduate",
+        "profession": "Part-time barista",
+        "field_of_study": "Undecided (considering Business)",
+        "domain_expertise": {
+          "science": "none",
+          "technology": "basic user-level",
+          "medicine": "none",
+          "humanities": "moderate"
+        },
+        "interests": ["True crime podcasts", "Graphic novels", "Board games"],
+        "reading_habits": "Reads short articles for entertainment during breaks; prefers structured lists and clear cause-effect explanations; loses interest quickly if logic is unclear",
+        "typical_reading_context": "Phone, 5-minute sessions"
+      },
+      "expected_behavior": {
+        "tda_baseline": "low (unfamiliar with most technical terms)",
+        "sar_baseline": "medium (prefers logical structure even in entertainment context)",
+        "gmr_baseline": "low-medium (entertainment-seeking but needs clear narrative arc)",
+        "confound_risk": "low",
+        "notes": "Ideal test case — large headroom for CLAM improvement on all three dimensions"
+      }
+    },
+
+    {
+      "id": "P-L-M",
+      "label": "Logical × Entertainment × Mid",
+      "schema": {
+        "k_reader": 0.5,
+        "cognitive_style": "logical",
+        "reading_motivation": "entertainment"
+      },
+      "persona": {
+        "name": "Marcus Chen",
+        "age": 31,
+        "education": "Bachelor's in Marketing",
+        "profession": "Brand strategist at a mid-size agency",
+        "field_of_study": "Marketing, Consumer Psychology",
+        "domain_expertise": {
+          "science": "general-public level",
+          "technology": "moderate (uses tech tools daily)",
+          "medicine": "basic consumer health literacy",
+          "business": "strong"
+        },
+        "interests": ["Science YouTube channels", "Strategy board games", "Pop-science books"],
+        "reading_habits": "Reads weekend long-reads for intellectual pleasure; appreciates well-structured arguments with clear transitions; enjoys when technical concepts are explained via analogy",
+        "typical_reading_context": "Tablet, weekend mornings, 15-20 minutes"
+      },
+      "expected_behavior": {
+        "tda_baseline": "medium",
+        "sar_baseline": "medium-high (logical style well matched)",
+        "gmr_baseline": "medium (entertainment value depends on narrative hooks)",
+        "confound_risk": "low",
+        "notes": "Good mid-point reference; SAR should be stable across methods"
+      }
+    },
+
+    {
+      "id": "P-L-X",
+      "label": "Logical × Entertainment × Expert",
+      "schema": {
+        "k_reader": 0.8,
+        "cognitive_style": "logical",
+        "reading_motivation": "entertainment"
+      },
+      "persona": {
+        "name": "Dr. Ingrid Sørensen",
+        "age": 44,
+        "education": "PhD in Computational Biology",
+        "profession": "Principal scientist at a biotech firm",
+        "field_of_study": "Bioinformatics, Genomics",
+        "domain_expertise": {
+          "biology": "expert",
+          "medicine": "advanced",
+          "technology": "advanced",
+          "data_science": "expert",
+          "humanities": "limited"
+        },
+        "interests": ["Science fiction novels", "Chess", "Historical documentaries"],
+        "reading_habits": "Reads popular science for relaxation after high-density work; wants accuracy but prefers lighter tone; quickly bored by over-explained basics",
+        "typical_reading_context": "E-reader, evenings, 20-30 minutes"
+      },
+      "expected_behavior": {
+        "tda_baseline": "high (already familiar with most terms)",
+        "sar_baseline": "high (logical style fully matched)",
+        "gmr_baseline": "medium (entertainment framing may conflict with expert expectations)",
+        "confound_risk": "high",
+        "floor_effect_warning": "Baseline SCR likely > 0.70 for science texts; report raw SCR, not just delta; use regression controlling for baseline",
+        "notes": "DOMAIN MISMATCH test: pair with humanities/social-science texts where k_reader drops to ~0.3"
+      }
+    },
+
+    {
+      "id": "L-L-E",
+      "label": "Logical × Learning × Novice",
+      "schema": {
+        "k_reader": 0.2,
+        "cognitive_style": "logical",
+        "reading_motivation": "learning"
+      },
+      "persona": {
+        "name": "Kwame Asante",
+        "age": 16,
+        "education": "High school student (Year 11)",
+        "profession": "Student",
+        "field_of_study": "General high school curriculum",
+        "domain_expertise": {
+          "science": "high school level",
+          "technology": "user-level",
+          "medicine": "none",
+          "mathematics": "basic"
+        },
+        "interests": ["Robotics club", "Science Olympiad", "Math puzzles"],
+        "reading_habits": "Reads to prepare for competitions; prefers numbered steps, definitions in bold, and explicit logical connections; highlights key terms",
+        "typical_reading_context": "Desktop, study sessions, 30+ minutes"
+      },
+      "expected_behavior": {
+        "tda_baseline": "low",
+        "sar_baseline": "medium (responds well to structured logical presentation)",
+        "gmr_baseline": "low-medium (learning motivation strong but schema-building hampered by gaps)",
+        "confound_risk": "low",
+        "notes": "Strongest test of IL dimension — large gap between text complexity and k_reader; expect highest CLAM improvement on TDA"
+      }
+    },
+
+    {
+      "id": "L-L-M",
+      "label": "Logical × Learning × Mid",
+      "schema": {
+        "k_reader": 0.5,
+        "cognitive_style": "logical",
+        "reading_motivation": "learning"
+      },
+      "persona": {
+        "name": "Priya Nair",
+        "age": 26,
+        "education": "MSc in Data Science (in progress)",
+        "profession": "Junior data analyst",
+        "field_of_study": "Statistics, Machine Learning",
+        "domain_expertise": {
+          "data_science": "advanced",
+          "statistics": "advanced",
+          "biology": "basic",
+          "medicine": "basic",
+          "physics": "undergraduate"
+        },
+        "interests": ["Online MOOCs", "Research paper summaries", "Kaggle competitions"],
+        "reading_habits": "Reads to build new knowledge domains adjacent to her expertise; prefers structured exposition with examples; annotates and takes notes",
+        "typical_reading_context": "Laptop with note-taking app open, 45-minute study blocks"
+      },
+      "expected_behavior": {
+        "tda_baseline": "medium",
+        "sar_baseline": "high (logical style fully matched)",
+        "gmr_baseline": "medium-high (strong learning motivation + note-taking habit)",
+        "confound_risk": "medium",
+        "notes": "High-risk confound cell (see matrix): SAR baseline already high for logical texts; main sensitivity is TDA and GMR"
+      }
+    },
+
+    {
+      "id": "L-L-X",
+      "label": "Logical × Learning × Expert",
+      "schema": {
+        "k_reader": 0.8,
+        "cognitive_style": "logical",
+        "reading_motivation": "learning"
+      },
+      "persona": {
+        "name": "Prof. Alejandro Vega",
+        "age": 52,
+        "education": "PhD in Economics",
+        "profession": "University professor, Department of Economics",
+        "field_of_study": "Behavioral Economics, Game Theory",
+        "domain_expertise": {
+          "economics": "expert",
+          "statistics": "expert",
+          "policy": "expert",
+          "biology": "basic",
+          "technology": "moderate"
+        },
+        "interests": ["Adjacent fields (neuroscience, AI policy)", "Interdisciplinary journals", "Academic debates"],
+        "reading_habits": "Reads outside his domain to expand theoretical frameworks; highly critical reader; notices logical gaps immediately; wants citations and hedged claims",
+        "typical_reading_context": "Office, printed PDFs with margin annotations"
+      },
+      "expected_behavior": {
+        "tda_baseline": "high within economics domain; low for science/tech texts",
+        "sar_baseline": "high (logical style well matched)",
+        "gmr_baseline": "high (strong schema-building motivation)",
+        "confound_risk": "medium",
+        "notes": "Interesting split: expert in humanities/social science, novice in STEM — use STEM texts to test true adaptation; expect high GL scores due to motivation"
+      }
+    },
+
+    {
+      "id": "U-L-E",
+      "label": "Logical × Utility × Novice",
+      "schema": {
+        "k_reader": 0.2,
+        "cognitive_style": "logical",
+        "reading_motivation": "utility"
+      },
+      "persona": {
+        "name": "Sandra Okafor",
+        "age": 38,
+        "education": "Diploma in Business Administration",
+        "profession": "Office manager at a healthcare clinic",
+        "field_of_study": "Business Administration",
+        "domain_expertise": {
+          "business_admin": "strong",
+          "healthcare_administration": "moderate",
+          "medical_science": "none",
+          "technology": "basic"
+        },
+        "interests": ["Productivity hacks", "Self-help books", "Practical skills workshops"],
+        "reading_habits": "Reads to extract actionable information quickly; skims for bullet points and conclusions; frustrated by dense jargon; needs clear implications",
+        "typical_reading_context": "Phone during commute, 3-5 minute sessions"
+      },
+      "expected_behavior": {
+        "tda_baseline": "low",
+        "sar_baseline": "medium (logical structure helps utility extraction)",
+        "gmr_baseline": "low-medium (utility motivation strong but jargon blocks extraction)",
+        "confound_risk": "low",
+        "notes": "Strong test for GMR utility dimension; expect large improvement in conclusion_ratio after CLAM"
+      }
+    },
+
+    {
+      "id": "U-L-M",
+      "label": "Logical × Utility × Mid",
+      "schema": {
+        "k_reader": 0.5,
+        "cognitive_style": "logical",
+        "reading_motivation": "utility"
+      },
+      "persona": {
+        "name": "James Whitfield",
+        "age": 41,
+        "education": "Bachelor's in Engineering",
+        "profession": "Product manager at a SaaS company",
+        "field_of_study": "Mechanical Engineering",
+        "domain_expertise": {
+          "engineering": "strong",
+          "product_management": "expert",
+          "technology": "advanced",
+          "biology": "basic",
+          "medicine": "basic"
+        },
+        "interests": ["Industry newsletters", "Case studies", "Efficiency frameworks"],
+        "reading_habits": "Reads to stay informed and make better decisions; wants key takeaways upfront; appreciates executive summaries; reads full content only if headline is relevant",
+        "typical_reading_context": "Laptop, between meetings, 10 minutes maximum"
+      },
+      "expected_behavior": {
+        "tda_baseline": "medium",
+        "sar_baseline": "high (strongly logical, structured reading preference)",
+        "gmr_baseline": "medium-high (utility motivation well served by structured text)",
+        "confound_risk": "low",
+        "notes": "Reference cell for utility + logical combination; clean test case with minimal confounds"
+      }
+    },
+
+    {
+      "id": "U-L-X",
+      "label": "Logical × Utility × Expert",
+      "schema": {
+        "k_reader": 0.8,
+        "cognitive_style": "logical",
+        "reading_motivation": "utility"
+      },
+      "persona": {
+        "name": "Dr. Rachel Kim",
+        "age": 48,
+        "education": "MD + MBA",
+        "profession": "Chief Medical Officer at a hospital group",
+        "field_of_study": "Medicine, Healthcare Management",
+        "domain_expertise": {
+          "medicine": "expert",
+          "healthcare_management": "expert",
+          "biology": "expert",
+          "technology": "moderate",
+          "finance": "moderate"
+        },
+        "interests": ["Clinical guidelines", "Health policy", "Medical innovation briefings"],
+        "reading_habits": "Reads exclusively for decision-making; immediately jumps to conclusions and evidence quality; dismisses articles without clear methodology",
+        "typical_reading_context": "iPad during transit, 5-10 minutes; dense PDFs at desk"
+      },
+      "expected_behavior": {
+        "tda_baseline": "high (medical domain expertise)",
+        "sar_baseline": "high",
+        "gmr_baseline": "high (strong utility orientation)",
+        "confound_risk": "high",
+        "floor_effect_warning": "Baseline SCR already high for medical texts; test with tech or humanities texts for meaningful delta",
+        "notes": "Use for domain mismatch test: pair with non-medical texts (e.g., AI policy, climate) where k_reader ~ 0.4"
+      }
+    },
+
+    {
+      "id": "P-E-E",
+      "label": "Emotional × Entertainment × Novice",
+      "schema": {
+        "k_reader": 0.2,
+        "cognitive_style": "emotional",
+        "reading_motivation": "entertainment"
+      },
+      "persona": {
+        "name": "Margaret Liu",
+        "age": 67,
+        "education": "High school diploma",
+        "profession": "Retired homemaker",
+        "field_of_study": "None post-secondary",
+        "domain_expertise": {
+          "science": "none",
+          "technology": "minimal (smartphone basics)",
+          "medicine": "common-sense level",
+          "humanities": "life experience"
+        },
+        "interests": ["Garden magazine", "TV documentaries", "Family stories", "Light novels"],
+        "reading_habits": "Reads for enjoyment and to feel connected to the world; drawn to human stories and relatable analogies; stops reading if text feels cold or lecture-like",
+        "typical_reading_context": "Printed magazine or large-font tablet, afternoon, 20+ minutes"
+      },
+      "expected_behavior": {
+        "tda_baseline": "very low",
+        "sar_baseline": "low (most scientific texts are poorly matched to emotional style)",
+        "gmr_baseline": "low (entertainment framing rarely present in scientific writing)",
+        "confound_risk": "low",
+        "notes": "Maximum contrast test case — widest possible gap between original text and reader needs; expect highest absolute SCR delta; key accessibility test"
+      }
+    },
+
+    {
+      "id": "P-E-M",
+      "label": "Emotional × Entertainment × Mid",
+      "schema": {
+        "k_reader": 0.5,
+        "cognitive_style": "emotional",
+        "reading_motivation": "entertainment"
+      },
+      "persona": {
+        "name": "Tobias Müller",
+        "age": 28,
+        "education": "Bachelor's in Film Studies",
+        "profession": "Freelance video content creator",
+        "field_of_study": "Film, Media Studies",
+        "domain_expertise": {
+          "media": "expert",
+          "storytelling": "expert",
+          "science": "general interest",
+          "technology": "moderate (content tools)",
+          "medicine": "none"
+        },
+        "interests": ["Science-themed YouTube", "Long-form documentary", "Podcast storytelling"],
+        "reading_habits": "Seeks engaging narratives; judges articles by their opening hook; appreciates metaphors and character-driven explanations; moderately informed but not technical",
+        "typical_reading_context": "Phone or laptop, anytime inspiration strikes, variable duration"
+      },
+      "expected_behavior": {
+        "tda_baseline": "medium (general science literacy)",
+        "sar_baseline": "low-medium (most texts not narrative enough)",
+        "gmr_baseline": "low-medium (entertainment value depends on storytelling quality)",
+        "confound_risk": "low",
+        "notes": "Key test for SAR emotional dimension; expect largest SAR improvement among emotional readers"
+      }
+    },
+
+    {
+      "id": "P-E-X",
+      "label": "Emotional × Entertainment × Expert",
+      "schema": {
+        "k_reader": 0.8,
+        "cognitive_style": "emotional",
+        "reading_motivation": "entertainment"
+      },
+      "persona": {
+        "name": "Dr. Yuki Tanaka",
+        "age": 39,
+        "education": "PhD in Neuroscience",
+        "profession": "Postdoctoral researcher (cognitive neuroscience lab)",
+        "field_of_study": "Neuroscience, Cognitive Psychology",
+        "domain_expertise": {
+          "neuroscience": "expert",
+          "psychology": "expert",
+          "biology": "expert",
+          "medicine": "advanced",
+          "technology": "moderate"
+        },
+        "interests": ["Science fiction", "Art museums", "Narrative non-fiction", "Jazz"],
+        "reading_habits": "Despite expert status, reads popular science for the joy of narrative; craves well-crafted metaphors even about familiar topics; quickly bored by dry academic writing",
+        "typical_reading_context": "Coffee shop, paper copy, leisurely pace"
+      },
+      "expected_behavior": {
+        "tda_baseline": "high for neuro/biology texts",
+        "sar_baseline": "low (expert texts rarely use emotional narrative style)",
+        "gmr_baseline": "low (entertainment framing rare in scientific texts)",
+        "confound_risk": "high",
+        "notes": "DOMAIN MISMATCH: pair with non-biology texts (tech, economics) where k_reader ~ 0.3; within biology, test is whether CLAM can add narrative style without dumbing down content"
+      }
+    },
+
+    {
+      "id": "L-E-E",
+      "label": "Emotional × Learning × Novice",
+      "schema": {
+        "k_reader": 0.2,
+        "cognitive_style": "emotional",
+        "reading_motivation": "learning"
+      },
+      "persona": {
+        "name": "Amara Diallo",
+        "age": 24,
+        "education": "Associate's degree in Early Childhood Education",
+        "profession": "Preschool teaching assistant",
+        "field_of_study": "Early Childhood Education",
+        "domain_expertise": {
+          "education": "moderate",
+          "child_development": "moderate",
+          "science": "none",
+          "technology": "basic",
+          "medicine": "none"
+        },
+        "interests": ["Self-improvement", "Parenting blogs", "Inspirational stories", "Nature documentaries"],
+        "reading_habits": "Motivated to learn but needs emotional connection to material; best engages when examples involve people; loses focus with abstract concepts; responds to 'why it matters' framing",
+        "typical_reading_context": "Phone, evening wind-down, 10-15 minutes"
+      },
+      "expected_behavior": {
+        "tda_baseline": "very low",
+        "sar_baseline": "low (scientific texts rarely emotional enough)",
+        "gmr_baseline": "low-medium (learning motivation present but hindered by style mismatch)",
+        "confound_risk": "low",
+        "notes": "Critical accessibility test: widest style + knowledge gap combination; GL improvement expected to be most visible here if CLAM succeeds"
+      }
+    },
+
+    {
+      "id": "L-E-M",
+      "label": "Emotional × Learning × Mid",
+      "schema": {
+        "k_reader": 0.5,
+        "cognitive_style": "emotional",
+        "reading_motivation": "learning"
+      },
+      "persona": {
+        "name": "Sophia Adler",
+        "age": 33,
+        "education": "Bachelor's in Fine Arts",
+        "profession": "Graphic designer at a publishing house",
+        "field_of_study": "Visual Arts, Design History",
+        "domain_expertise": {
+          "design": "expert",
+          "art_history": "strong",
+          "science": "general interest (reads pop-science)",
+          "technology": "moderate (design tools)",
+          "medicine": "basic consumer level"
+        },
+        "interests": ["Design thinking", "TED talks", "Science-art intersection", "Human stories behind inventions"],
+        "reading_habits": "Reads widely to inspire creative work; drawn to the human story behind discoveries; appreciates visual thinking and metaphor; good general science literacy",
+        "typical_reading_context": "iPad with reading app, morning commute, 20 minutes"
+      },
+      "expected_behavior": {
+        "tda_baseline": "medium",
+        "sar_baseline": "low-medium (texts rarely emotional enough for her preference)",
+        "gmr_baseline": "medium (learning motivation + broad curiosity)",
+        "confound_risk": "low",
+        "notes": "Good balance of knowledge and motivation; expect moderate but consistent SCR improvement; strong test for GMR learning + emotional combination"
+      }
+    },
+
+    {
+      "id": "L-E-X",
+      "label": "Emotional × Learning × Expert",
+      "schema": {
+        "k_reader": 0.8,
+        "cognitive_style": "emotional",
+        "reading_motivation": "learning"
+      },
+      "persona": {
+        "name": "Robert Osei",
+        "age": 56,
+        "education": "JD (Law degree), practising barrister",
+        "profession": "Senior partner, intellectual property law firm",
+        "field_of_study": "Law, IP, Technology Policy",
+        "domain_expertise": {
+          "law": "expert",
+          "policy": "expert",
+          "science": "basic-to-moderate (needed for IP cases)",
+          "technology": "moderate",
+          "medicine": "basic (medical IP experience)"
+        },
+        "interests": ["Cross-disciplinary reading", "Biography", "History of science", "Ethical debates"],
+        "reading_habits": "Highly literate but non-STEM expert; reads science to stay current with IP implications; prefers narrative framing and real-world case examples; values clarity over jargon",
+        "typical_reading_context": "Physical book or printed article, evening, 30-45 minutes"
+      },
+      "expected_behavior": {
+        "tda_baseline": "low-to-medium for science/tech texts (non-domain expert)",
+        "sar_baseline": "low (emotional narrative style underrepresented in scientific writing)",
+        "gmr_baseline": "medium-high (strong learning motivation, builds schemas actively)",
+        "confound_risk": "medium",
+        "notes": "DOMAIN MISMATCH: expert in law, not science — k_reader 0.8 reflects overall cognitive sophistication, not domain familiarity; important to distinguish in analysis"
+      }
+    },
+
+    {
+      "id": "U-E-E",
+      "label": "Emotional × Utility × Novice",
+      "schema": {
+        "k_reader": 0.2,
+        "cognitive_style": "emotional",
+        "reading_motivation": "utility"
+      },
+      "persona": {
+        "name": "Carlos Rivera",
+        "age": 45,
+        "education": "High school diploma",
+        "profession": "Small business owner (restaurant)",
+        "field_of_study": "None post-secondary",
+        "domain_expertise": {
+          "business_operations": "strong (practical experience)",
+          "science": "none",
+          "technology": "basic",
+          "medicine": "none",
+          "nutrition": "practical (cooking)"
+        },
+        "interests": ["Business success stories", "Motivational content", "Food and health tips"],
+        "reading_habits": "Reads to solve immediate practical problems; needs clear 'what should I do' answers; responds to relatable real-world examples; puts phone down if content feels irrelevant",
+        "typical_reading_context": "Phone, between work tasks, 2-5 minutes maximum"
+      },
+      "expected_behavior": {
+        "tda_baseline": "very low",
+        "sar_baseline": "low (scientific texts not emotionally engaging enough)",
+        "gmr_baseline": "low (utility need not met by typical expository structure)",
+        "confound_risk": "low",
+        "notes": "High-sensitivity test for both EL (information interference) and GL (practical engagement); important for accessibility claims"
+      }
+    },
+
+    {
+      "id": "U-E-M",
+      "label": "Emotional × Utility × Mid",
+      "schema": {
+        "k_reader": 0.5,
+        "cognitive_style": "emotional",
+        "reading_motivation": "utility"
+      },
+      "persona": {
+        "name": "Fatima Al-Rashid",
+        "age": 35,
+        "education": "Bachelor's in Nursing",
+        "profession": "Registered nurse, general ward",
+        "field_of_study": "Nursing, Healthcare",
+        "domain_expertise": {
+          "clinical_nursing": "expert",
+          "medicine": "moderate-to-advanced (applied)",
+          "pharmacology": "moderate",
+          "science": "moderate",
+          "technology": "basic-to-moderate"
+        },
+        "interests": ["Patient stories", "Healthcare reform", "Wellness content", "Practical health tips"],
+        "reading_habits": "Reads health content to give better patient advice; wants both emotional relatability for explaining to patients and practical utility for herself; bridges technical and lay language",
+        "typical_reading_context": "Phone during shift breaks, 5-10 minutes; home reading 20-30 minutes"
+      },
+      "expected_behavior": {
+        "tda_baseline": "medium-high for medical texts",
+        "sar_baseline": "low-medium (clinical texts usually not emotionally framed)",
+        "gmr_baseline": "medium-high (strong utility motivation in professional context)",
+        "confound_risk": "medium",
+        "notes": "Interesting dual-use reader: needs content that works for personal utility AND is emotionally accessible enough to relay to patients; rich test for GMR"
+      }
+    },
+
+    {
+      "id": "U-E-X",
+      "label": "Emotional × Utility × Expert",
+      "schema": {
+        "k_reader": 0.8,
+        "cognitive_style": "emotional",
+        "reading_motivation": "utility"
+      },
+      "persona": {
+        "name": "Nina Petrov",
+        "age": 42,
+        "education": "Master's in Interaction Design",
+        "profession": "Head of UX at a healthcare technology startup",
+        "field_of_study": "Interaction Design, Human-Computer Interaction",
+        "domain_expertise": {
+          "ux_design": "expert",
+          "human_factors": "expert",
+          "technology": "expert",
+          "healthcare_ux": "strong",
+          "medicine": "basic",
+          "biology": "basic"
+        },
+        "interests": ["Design ethics", "Tech policy", "User research stories", "Cognitive science for designers"],
+        "reading_habits": "Reads to extract design implications from research; wants human impact stories plus clear design principles; deeply frustrated by jargon-heavy scientific writing; skims then decides depth",
+        "typical_reading_context": "Laptop during research phases; phone for quick scanning"
+      },
+      "expected_behavior": {
+        "tda_baseline": "high for tech/design texts; low for biology/medicine texts",
+        "sar_baseline": "low (scientific writing rarely emotionally framed)",
+        "gmr_baseline": "medium (utility motivation strong but often blocked by style mismatch)",
+        "confound_risk": "high",
+        "notes": "DOMAIN MISMATCH profile: expert in design/HCI, not in the science domains being tested; provides strongest test of whether CLAM adapts to domain-mismatched experts; compare to U-L-X for style effect isolation"
+      }
+    }
+
+  ]
+}
